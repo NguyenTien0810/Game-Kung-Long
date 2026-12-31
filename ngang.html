@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Bóng Phiêu Lưu</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#10131f;touch-action:none}
+#khung{position:fixed;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);left:0;right:0}
+iframe{position:absolute;top:50%;left:50%;border:0}
+</style>
+</head>
+<body>
+<div id="khung"><iframe id="game" src="index.html" allow="autoplay"></iframe></div>
+<script>
+const k=document.getElementById('khung'),g=document.getElementById('game');
+function chinh(){
+ const w=k.clientWidth,h=k.clientHeight,doc=h>w;
+ g.style.width=(doc?h:w)+'px';
+ g.style.height=(doc?w:h)+'px';
+ g.style.transform='translate(-50%,-50%)'+(doc?' rotate(90deg)':'');
+}
+addEventListener('resize',chinh);
+chinh();
+</script>
+</body>
+</html>
